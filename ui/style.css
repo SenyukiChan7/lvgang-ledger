@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: #f0f2f5;
+  color: #333;
+  font-size: 14px;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.app-header h1 { margin: 0; font-size: 18px; color: #1f2937; }
+.header-info { font-size: 12px; color: #666; }
+
+.main-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px 0;
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.tab-btn {
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  color: #555;
+  border-bottom: 2px solid transparent;
+}
+.tab-btn.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+  font-weight: 600;
+}
+
+.main-content { padding: 16px 20px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.backup-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: #555;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.backup-info { white-space: nowrap; }
+.backup-actions { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-secondary { background: #e5e7eb; color: #333; }
+.btn-danger { background: #dc2626; color: #fff; }
+
+.sub-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
+.sub-tab-btn {
+  padding: 6px 16px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.sub-tab-btn.active {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.sub-panel { display: none; }
+.sub-panel.active { display: block; }
+
+.placeholder {
+  padding: 40px;
+  text-align: center;
+  color: #999;
+  background: #fff;
+  border-radius: 6px;
+}
