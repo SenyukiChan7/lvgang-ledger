@@ -48,7 +48,13 @@ pub fn run() {
 
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![commands::common::get_app_info])
+        .invoke_handler(tauri::generate_handler![
+            commands::common::get_app_info,
+            commands::sales::list_sales,
+            commands::sales::get_sales,
+            commands::sales::save_sales,
+            commands::sales::delete_sales
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

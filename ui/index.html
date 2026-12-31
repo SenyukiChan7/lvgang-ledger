@@ -32,26 +32,104 @@
           <button class="btn btn-secondary">全部恢复最近自动备份</button>
         </div>
       </div>
+
       <div class="sub-tabs">
         <button class="sub-tab-btn active" data-subtab="entry">开单</button>
         <button class="sub-tab-btn" data-subtab="list">已保存单据</button>
         <button class="sub-tab-btn" data-subtab="stats">统计</button>
       </div>
-      <div class="sub-panel active" id="sales-entry">开单页（阶段 2 实现）</div>
-      <div class="sub-panel" id="sales-list">已保存单据（阶段 2 实现）</div>
-      <div class="sub-panel" id="sales-stats">统计页（阶段 4 实现）</div>
+
+      <div class="sub-panel active" id="sales-entry">
+        <div class="card">
+          <div class="form-row">
+            <label>日期 <input type="date" id="sales-date" /></label>
+            <label>客户代号（必填） <input type="text" id="sales-customer" placeholder="客户代号" /></label>
+            <label>发货备注 <input type="text" id="sales-ship-note" placeholder="发货备注" /></label>
+            <label>备注 <input type="text" id="sales-remark" placeholder="整单备注" /></label>
+          </div>
+
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead>
+                <tr>
+                  <th style="width:160px">名称</th>
+                  <th style="width:110px">规格</th>
+                  <th style="width:70px">单位</th>
+                  <th style="width:90px">数量</th>
+                  <th style="width:100px">单价</th>
+                  <th style="width:110px">金额</th>
+                  <th>备注</th>
+                  <th style="width:70px">操作</th>
+                </tr>
+              </thead>
+              <tbody id="sales-items-body"></tbody>
+            </table>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-secondary" id="sales-add-row">+ 添加明细行</button>
+          </div>
+
+          <div class="totals-row">
+            <span>明细合计：<strong id="sales-items-total">0.00</strong></span>
+            <label>整单抹零：
+              <input type="number" step="0.01" id="sales-discount" value="0" />
+            </label>
+            <span>应收：<strong id="sales-receivable">0.00</strong></span>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn btn-primary" id="sales-save">保存单据</button>
+            <button class="btn btn-secondary" id="sales-cancel-edit" style="display:none">取消编辑</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-panel" id="sales-list">
+        <div class="card">
+          <div class="toolbar">
+            <input type="text" id="sales-search" placeholder="搜索客户/发货备注/备注/明细" />
+            <button class="btn btn-primary" id="sales-search-btn">搜索</button>
+            <button class="btn btn-secondary" id="sales-expand-all">展开全部</button>
+            <button class="btn btn-secondary" id="sales-collapse-all">收起全部</button>
+          </div>
+          <div class="table-wrap">
+            <table class="grid-table">
+              <thead>
+                <tr>
+                  <th style="width:100px">日期</th>
+                  <th style="width:120px">客户代号</th>
+                  <th>发货备注</th>
+                  <th style="width:100px" class="num-col">金额</th>
+                  <th style="width:90px" class="num-col">抹零</th>
+                  <th style="width:100px" class="num-col">应收</th>
+                  <th style="width:80px" class="num-col">明细行数</th>
+                  <th style="width:180px">操作</th>
+                </tr>
+              </thead>
+              <tbody id="sales-list-body"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button class="btn btn-secondary" id="sales-prev">上一页</button>
+            <span id="sales-page-info">第 1 页</span>
+            <button class="btn btn-secondary" id="sales-next">下一页</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-panel" id="sales-stats">
+        <div class="placeholder">统计功能将在阶段 4 实现</div>
+      </div>
     </section>
 
     <section class="tab-panel" id="panel-invoice">
-      <div class="placeholder">发票台账（阶段 3 实现）</div>
+      <div class="placeholder">发票台账待实现</div>
     </section>
-
     <section class="tab-panel" id="panel-purchase">
-      <div class="placeholder">进货台账（阶段 3 实现）</div>
+      <div class="placeholder">进货台账待实现</div>
     </section>
-
     <section class="tab-panel" id="panel-expense">
-      <div class="placeholder">费用台账（阶段 3 实现）</div>
+      <div class="placeholder">费用台账待实现</div>
     </section>
   </main>
 
