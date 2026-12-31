@@ -1,0 +1,64 @@
+name: Build Windows Portable
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Generate placeholder icon
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path src-tauri/icons | Out-Null
+          $w = 16; $h = 16
+          $xorSize = $w * $h * 4
+          $andSize = $h * 4
+          $imgSize = $xorSize + $andSize
+          $ms = New-Object System.IO.MemoryStream
+          $bw = New-Object System.IO.BinaryWriter($ms)
+          $bw.Write([UInt16]0); $bw.Write([UInt16]1); $bw.Write([UInt16]1)
+          $bw.Write([Byte]$w); $bw.Write([Byte]$h); $bw.Write([Byte]0); $bw.Write([Byte]0)
+          $bw.Write([UInt16]1); $bw.Write([UInt16]32)
+          $bw.Write([UInt32]$imgSize); $bw.Write([UInt32]22)
+          $bw.Write([UInt32]40); $bw.Write([Int32]$w); $bw.Write([Int32]($h*2))
+          $bw.Write([UInt16]1); $bw.Write([UInt16]32)
+          $bw.Write([UInt32]0); $bw.Write([UInt32]$imgSize)
+          $bw.Write([Int32]0); $bw.Write([Int32]0)
+          $bw.Write([UInt32]0); $bw.Write([UInt32]0)
+          for ($i = 0; $i -lt ($w * $h); $i++) {
+            $bw.Write([Byte]0x33); $bw.Write([Byte]0x66); $bw.Write([Byte]0xCC); $bw.Write([Byte]0xFF)
+          }
+          $bw.Write((New-Object byte[] $andSize))
+          $bw.Flush()
+          [System.IO.File]::WriteAllBytes("src-tauri/icons/icon.ico", $ms.ToArray())
+
+      - name: Build release
+        working-directory: src-tauri
+        run: cargo build --release
+
+      - name: Prepare artifact
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item src-tauri\target\release\lvgang-ledger.exe dist\绿港账目工具.exe
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lvgang-ledger-windows
+          path: dist/绿港账目工具.exe
