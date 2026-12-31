@@ -7,7 +7,6 @@ body {
   color: #333;
   font-size: 14px;
 }
-
 .app-header {
   display: flex;
   justify-content: space-between;
@@ -18,7 +17,6 @@ body {
 }
 .app-header h1 { margin: 0; font-size: 18px; color: #1f2937; }
 .header-info { font-size: 12px; color: #666; }
-
 .main-tabs {
   display: flex;
   gap: 4px;
@@ -40,11 +38,9 @@ body {
   border-bottom-color: #2563eb;
   font-weight: 600;
 }
-
 .main-content { padding: 16px 20px; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
-
 .backup-bar {
   display: flex;
   flex-wrap: wrap;
@@ -60,7 +56,6 @@ body {
 }
 .backup-info { white-space: nowrap; }
 .backup-actions { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
-
 .btn {
   padding: 6px 12px;
   border: none;
@@ -71,7 +66,6 @@ body {
 .btn-primary { background: #2563eb; color: #fff; }
 .btn-secondary { background: #e5e7eb; color: #333; }
 .btn-danger { background: #dc2626; color: #fff; }
-
 .sub-tabs { display: flex; gap: 4px; margin-bottom: 12px; }
 .sub-tab-btn {
   padding: 6px 16px;
@@ -86,10 +80,8 @@ body {
   color: #fff;
   border-color: #2563eb;
 }
-
 .sub-panel { display: none; }
 .sub-panel.active { display: block; }
-
 .placeholder {
   padding: 40px;
   text-align: center;

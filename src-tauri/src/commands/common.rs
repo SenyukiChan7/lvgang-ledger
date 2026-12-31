@@ -14,7 +14,6 @@ pub struct AppInfo {
 
 #[tauri::command]
 pub fn get_app_info(state: State<'_, AppState>) -> Result<AppInfo, String> {
-    // 简单验证数据库连接可用
     let _guard = state.db.lock().map_err(|e| e.to_string())?;
     Ok(AppInfo {
         exe_dir: paths::exe_dir().to_string_lossy().to_string(),

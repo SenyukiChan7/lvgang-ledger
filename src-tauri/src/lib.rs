@@ -15,17 +15,17 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
-            // 数据目录与数据库
             let data_dir = paths::data_dir();
             std::fs::create_dir_all(&data_dir)?;
+
             let db_path = paths::db_path();
             let conn = db::open(&db_path)?;
             db::init(&conn)?;
+
             app.manage(AppState {
                 db: Mutex::new(conn),
             });
 
-            // 窗口尺寸限制：不超过屏幕可用区域 92%×90%，并居中
             if let Some(window) = app.get_webview_window("main") {
                 if let Ok(Some(monitor)) = window.current_monitor() {
                     let scale = monitor.scale_factor();
@@ -37,7 +37,9 @@ pub fn run() {
                         if cur.width > max_w || cur.height > max_h {
                             let new_w = cur.width.min(max_w);
                             let new_h = cur.height.min(max_h);
-                            let _ = window.set_size(tauri::LogicalSize::new(new_w, new_h));
+                            let _ = window.set_size(tauri::Size::Logical(
+                                tauri::LogicalSize::new(new_w, new_h),
+                            ));
                         }
                     }
                     let _ = window.center();

@@ -9,7 +9,6 @@ async function init() {
     document.getElementById('data-dir-info').textContent = `加载失败：${e}`;
   }
 
-  // 主标签切换
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
@@ -20,7 +19,6 @@ async function init() {
     });
   });
 
-  // 子标签切换
   document.querySelectorAll('.sub-tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const parent = btn.closest('.tab-panel');
