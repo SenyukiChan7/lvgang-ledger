@@ -1,11 +1,8 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
-  margin: 0;
-  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
-  background: #f0f2f5;
-  color: #333;
-  font-size: 14px;
+  margin: 0; font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  background: #f0f2f5; color: #333; font-size: 14px;
 }
 .app-header {
   display: flex; justify-content: space-between; align-items: center;
@@ -47,21 +44,16 @@ body {
 .card { background: #fff; border-radius: 6px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 .form-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; align-items: center; }
 .form-row label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-.form-row input, .toolbar input {
+.form-row input, .form-row select, .toolbar input {
   padding: 5px 8px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;
 }
 .toolbar { display: flex; gap: 8px; margin: 10px 0; align-items: center; flex-wrap: wrap; }
 .table-wrap { overflow-x: auto; }
 .grid-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.grid-table th, .grid-table td {
-  border: 1px solid #e5e7eb; padding: 5px 6px; text-align: left;
-}
+.grid-table th, .grid-table td { border: 1px solid #e5e7eb; padding: 5px 6px; text-align: left; }
 .grid-table th { background: #f8fafc; font-weight: 600; white-space: nowrap; }
 .num-col, .num-input { text-align: center; }
-.cell-input {
-  width: 100%; border: none; outline: none; background: transparent;
-  padding: 2px 4px; font-size: 13px;
-}
+.cell-input { width: 100%; border: none; outline: none; background: transparent; padding: 2px 4px; font-size: 13px; }
 .cell-input:focus { background: #eff6ff; }
 .totals-row { display: flex; gap: 20px; align-items: center; margin-top: 10px; font-size: 13px; }
 .totals-row input { width: 100px; padding: 4px 6px; border: 1px solid #d1d5db; border-radius: 4px; }
